@@ -1,0 +1,251 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f4f7f5;
+    color: #1f2d24;
+    min-height: 100vh;
+}
+
+.navbar {
+    background: #1b5e20;
+    color: #ffffff;
+    padding: 16px 28px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.brand span {
+    font-size: 0.9rem;
+    font-weight: 400;
+    opacity: 0.85;
+    margin-left: 8px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    color: #1b5e20;
+}
+
+.weather-search {
+    display: flex;
+    gap: 10px;
+}
+
+.weather-search input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #cfd8d3;
+    border-radius: 8px;
+}
+
+.weather-search button,
+.primary-btn,
+.chat-input-area button {
+    background: #2e7d32;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.weather-search button:hover,
+.primary-btn:hover,
+.chat-input-area button:hover {
+    background: #1b5e20;
+}
+
+.weather-info {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #e8f5e9;
+    border-radius: 8px;
+}
+
+.weather-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.w-city {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.w-temp {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1b5e20;
+}
+
+.w-desc, .w-hum {
+    font-size: 0.9rem;
+    margin-top: 4px;
+    color: #37474f;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.field label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.field input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #cfd8d3;
+    border-radius: 8px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.result-box {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e0e7e3;
+}
+
+.result-box h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.crop-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: #f1f8e9;
+    border-left: 4px solid #2e7d32;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.crop-item .badge {
+    background: #1b5e20;
+    color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.chat-card {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 120px);
+    min-height: 520px;
+}
+
+.chat-header p {
+    font-size: 0.85rem;
+    color: #556b5d;
+    margin-top: -8px;
+    margin-bottom: 12px;
+}
+
+.chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    background: #f9fbf9;
+    border: 1px solid #e0e7e3;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.msg {
+    max-width: 85%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+}
+
+.msg.bot {
+    align-self: flex-start;
+    background: #e8f5e9;
+    color: #1f2d24;
+}
+
+.msg.user {
+    align-self: flex-end;
+    background: #1b5e20;
+    color: #ffffff;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 8px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #cfd8d3;
+    border-radius: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 860px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+    .chat-card {
+        height: 500px;
+    }
+}
+.chart-wrap {
+    margin-top: 14px;
+    height: 180px;
+    position: relative;
+}
+
+.msg strong {
+    font-weight: 700;
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri-AI | Smart Crop & Weather Advisory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Agri-AI <span>Smart Crop & Weather Advisory</span></div>
+    </header>
+
+    <main class="container">
+        <!-- Left Panel: Weather + Soil Input + Results -->
+        <section class="panel left-panel">
+            <div class="card weather-card">
+                <h2>Live Weather Lookup</h2>
+                <div class="weather-search">
+                    <input type="text" id="cityInput" placeholder="Enter city (e.g., Ranchi, Patna, Bengaluru)">
+                    <button type="button" id="weatherBtn">Get Weather</button>
+                </div>
+                <div id="weatherResult" class="weather-info hidden">
+                    <div class="weather-main">
+                        <span id="wCity" class="w-city">--</span>
+                        <span id="wTemp" class="w-temp">--°C</span>
+                    </div>
+                    <p id="wDesc" class="w-desc">--</p>
+                    <p class="w-hum">Humidity: <strong id="wHum">--%</strong></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Soil & Weather Parameters</h2>
+                <form id="cropForm" class="form-grid">
+                    <div class="field">
+                        <label for="N">Nitrogen (N)</label>
+                        <input type="number" step="any" id="N" value="90" required>
+                    </div>
+                    <div class="field">
+                        <label for="P">Phosphorus (P)</label>
+                        <input type="number" step="any" id="P" value="42" required>
+                    </div>
+                    <div class="field">
+                        <label for="K">Potassium (K)</label>
+                        <input type="number" step="any" id="K" value="43" required>
+                    </div>
+                    <div class="field">
+                        <label for="ph">Soil pH</label>
+                        <input type="number" step="0.1" id="ph" value="6.5" required>
+                    </div>
+                    <div class="field">
+                        <label for="temperature">Temperature (°C)</label>
+                        <input type="number" step="0.1" id="temperature" value="25" required>
+                    </div>
+                    <div class="field">
+                        <label for="humidity">Humidity (%)</label>
+                        <input type="number" step="0.1" id="humidity" value="75" required>
+                    </div>
+                    <div class="field full">
+                        <label for="rainfall">Rainfall (mm)</label>
+                        <input type="number" step="0.1" id="rainfall" value="180" required>
+                    </div>
+                    <button type="submit" class="primary-btn full">Recommend Best Crop</button>
+                </form>
+
+                <div id="predictionResult" class="result-box hidden">
+                    <h3>Recommended Crops</h3>
+                    <div id="cropList" class="crop-list"></div>
+                    <div class="chart-wrap">
+                        <canvas id="cropChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Agri-AI Chatbot -->
+        <section class="panel right-panel">
+            <div class="card chat-card">
+                <div class="chat-header">
+                    <h2>Agri-AI Assistant</h2>
+                    <p>Fasal, khad, ya mausam se juda koi bhi sawaal Hindi/English mein poochein.</p>
+                </div>
+                <div id="chatBox" class="chat-box">
+                    <div class="msg bot">Namaste! Pehle apni mitti aur mausam ke hisaab se crop predict karein, ya seedha mujhse farming se juda koi sawaal poochein.</div>
+                </div>
+                <form id="chatForm" class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="e.g., Is fasal mein kaunsa khad dalein?" required>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
